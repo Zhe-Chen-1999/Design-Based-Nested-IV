@@ -5,7 +5,7 @@ This repository contains code to (i) evaluate randomization-based inference and 
 ## Repository contents
 
 - **`simulation_random_scheme.R`**  
-  Verifies the **type I error (level)** and assesses **power** of the hypothesis test for the **SW-SATE** under a **randomization scheme**.
+  Verifies the **level** and assesses **power** of the hypothesis test for the **SW-SATE** under a **randomization scheme**.
 
 - **`simulation_biased_scheme.R`**  
   Evaluates the validity of the hypothesis test for the **SW-SATE** under a **partly biased randomization scheme**.
