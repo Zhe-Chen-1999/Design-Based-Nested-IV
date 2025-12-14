@@ -5,10 +5,10 @@ This repository contains code to (i) evaluate randomization-based inference and 
 ## Repository contents
 
 - **`simulation_random_scheme.R`**  
-  Verifies the **level** and assesses **power** of the hypothesis test for the **SW-SATE** under a **randomization scheme**.
+  Verifies the **level** and assesses **power** of the hypothesis tests for the **ACO-SATE** and **SW-SATE** under a **randomization scheme**.
 
 - **`simulation_biased_scheme.R`**  
-  Evaluates the validity of the hypothesis test for the **SW-SATE** under a **partly biased randomization scheme**.
+  Evaluates the validity of the hypothesis tests for the **ACO-SATE** and **SW-SATE** under a **partly biased randomization scheme**.
 
 - **`PLCO_study_analysis.R`**  
   Case study: applies the nested IV framework to revisit the **PLCO Study**.
