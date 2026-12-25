@@ -10,6 +10,12 @@ This repository contains code to (i) evaluate randomization-based inference and 
 - **`simulation_biased_scheme.R`**  
   Evaluates the validity of the hypothesis tests for the **ACO-SATE** and **SW-SATE** under a **partly biased randomization scheme**.
 
+- **`biased_choice_simulation.py`**  
+  Rejection probabilities under the **partly biased randomization scheme** (requires numpy).
+
+- **`equal_effects_simulation.py`**  
+  Level and power of the test of **equal effects** for always-compliers and switchers (requires numpy and pandas).
+
 - **`PLCO_study_analysis.R`**  
   Case study: applies the nested IV framework to revisit the **PLCO Study**.
 
