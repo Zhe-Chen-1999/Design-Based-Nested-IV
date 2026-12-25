@@ -1,5 +1,5 @@
 ######################### Analysis of the PLCO Study ###########################
-source("simulation_random_scheme.R")
+source("simulation_random_scheme.R")   # dplyr and invert_test_CI()
 dat = read.csv("dt_matched_ordered.csv")
 
 ######################### Inference for switcher SATE #########################
@@ -135,6 +135,8 @@ point.est.sw.prop
 data = dat %>%
   filter(z == "a0" | z == "a1")
 
+# Encouraged (dose a1) versus control (dose a0) within the pairs given the weaker IV
+data$Z = ifelse(data$z == "a1", 1, 0)
 table(data$Z)
 
 R = data$colo_cancer
@@ -268,5 +270,5 @@ point.est.aco.prop
 # Inference for the sample average treatment effect in the full cohort
 full_cohort_sate_point_est = -0.62*52.2/100 + 1.46*(100-52.2)/100 # point est
 full_cohort_sate_ub = 0.501*0.94+(1-0.501)*5.69 # upper bound
-full_cohort_sate_lb = 0.543*(-2.19)+(1-0.501)*(-2.73) # lower bound
+full_cohort_sate_lb = 0.501*(-2.19)+(1-0.501)*(-2.73) # lower bound
 

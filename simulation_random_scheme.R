@@ -577,7 +577,7 @@ params$switcher.constant.effect = ifelse(params$conservative==TRUE,
 
 
 # Perform simulation study for a combination of parameter values
-perform_sim = function(params, sim.times, alpha = 0.05, step = 0.001) {
+perform_sim = function(params, sim.times, alpha = 0.05, step = 0.001, norm_sd = 1) {
   I = params[[1]]
   p = params[[2]]
   conservative = params[[3]]
@@ -590,7 +590,7 @@ perform_sim = function(params, sim.times, alpha = 0.05, step = 0.001) {
                                                   cauchy_loc = switcher.tau.mean, 
                                                   cauchy_scale = 2, 
                                                   norm_mean = switcher.tau.mean,
-                                                  norm_sd = 10,
+                                                  norm_sd = norm_sd,
                                                   unif_min = switcher.tau.mean-sqrt(12)/2,
                                                   unif_max = switcher.tau.mean+sqrt(12)/2, 
                                                   exp_rate = 1/switcher.tau.mean,
@@ -603,15 +603,18 @@ perform_sim = function(params, sim.times, alpha = 0.05, step = 0.001) {
 }
 
 
-# Cluster task ID
-touse <- as.numeric(Sys.getenv('SLURM_ARRAY_TASK_ID'))
-set.seed(touse)
+# Cluster task ID. Guarded so that source()ing this file from
+# PLCO_study_analysis.R loads the functions without running the simulation.
+if (sys.nframe() == 0) {
+  touse <- as.numeric(Sys.getenv('SLURM_ARRAY_TASK_ID'))
+  set.seed(touse)
 
-param_list = split(params, seq(nrow(params)))
-sim.res = lapply(param_list, perform_sim, sim.times = 1, alpha = 0.05, step = 0.001)
-sim_df <- do.call(rbind, sim.res)
+  param_list = split(params, seq(nrow(params)))
+  sim.res = lapply(param_list, perform_sim, sim.times = 1, alpha = 0.05, step = 0.001)
+  sim_df <- do.call(rbind, sim.res)
 
-write.csv(sim_df, file=paste0('sim_', touse, ".csv"),
-          row.names = FALSE)
+  write.csv(sim_df, file=paste0('sim_', touse, ".csv"),
+            row.names = FALSE)
+}
 
 

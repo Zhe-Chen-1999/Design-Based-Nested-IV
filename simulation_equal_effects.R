@@ -1,7 +1,7 @@
 ################ Simulation of the test of equal effects (Theorem 2) ###########
 # Table 4 of the main paper.
 #
-# Usage: Rscript simulation_equal_effects.R [replicates]     (default 2000; base R)
+# Usage: Rscript simulation_equal_effects.R [replicates]     (default 1000; base R)
 #
 # Each unit is an always-complier with probability 0.4, a switcher with probability p
 # (half always-takers and half never-takers under the weaker instrument), and has each
@@ -67,7 +67,7 @@ simulate <- function(reps, I, p, delta) {
     ratio = mean(out[, "se"]) / (sqrt(I) * sd(out[, "h"])))
 }
 
-main <- function(replicates = 2000, seed = 20261219,
+main <- function(replicates = 1000, seed = 20261224,
                  out = "equal_effects_results.csv") {
   set.seed(seed)
   grid <- expand.grid(delta = c(0, 0.25, 0.5, 1), p = c(0.2, 0.4),
@@ -82,5 +82,5 @@ main <- function(replicates = 2000, seed = 20261219,
 
 if (sys.nframe() == 0) {
   args <- commandArgs(trailingOnly = TRUE)
-  main(if (length(args)) as.integer(args[1]) else 2000)
+  main(if (length(args)) as.integer(args[1]) else 1000)
 }
